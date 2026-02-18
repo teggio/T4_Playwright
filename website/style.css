@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-deep: #0f0f13;
+  --bg-card: #38383f;
+  --bg-elevated: #43434d;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-focus: rgba(251, 191, 36, 0.5);
+  --text: #f0f0f2;
+  --text-muted: #a1a1aa;
+  --accent: #fbbf24;
+  --accent-hover: #f59e0b;
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.15);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.15);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --glow: 0 0 40px rgba(251, 191, 36, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--bg-deep);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(251, 191, 36, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(251, 191, 36, 0.04), transparent);
+}
+
+/* ----- Header ----- */
+header {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.8;
+}
+
+header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+header > p {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s, background 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+/* ----- Sections ----- */
+section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+section:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow), var(--glow);
+}
+
+section h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+section h2::before {
+  content: '';
+  width: 4px;
+  height: 1.1em;
+  background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+  border-radius: 2px;
+}
+
+/* ----- Form ----- */
+label {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--bg-deep);
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+}
+
+/* ----- Buttons ----- */
+button {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.25rem;
+  background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+  color: #1f1f23;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(251, 191, 36, 0.35);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ----- Result / Success ----- */
+.result {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--success-bg);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: var(--radius-sm);
+  color: var(--success);
+  font-size: 0.95rem;
+}
+
+/* ----- Counter & Toggle ----- */
+.counter-box,
+.toggle-box {
+  margin: 1.25rem 0;
+}
+
+.counter-box p {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.05rem;
+}
+
+.counter-box span {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.counter-box button,
+.toggle-box button {
+  margin-right: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+#toggle-inhalt {
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+#toggle-inhalt.hidden {
+  display: none;
+}
+
+/* ----- List controls ----- */
+.list-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.list-controls input {
+  flex: 1;
+}
+
+/* ----- Shopping list ----- */
+ul#einkaufsliste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul#einkaufsliste li {
+  padding: 0.75rem 1rem;
+  margin: 0.35rem 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.2s;
+}
+
+ul#einkaufsliste li:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+ul#einkaufsliste li button {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+ul#einkaufsliste li button:hover {
+  background: rgba(248, 113, 113, 0.2);
+  box-shadow: none;
+}
+
+/* ----- Server section ----- */
+.server-box {
+  margin: 1.25rem 0;
+}
+
+.server-box input[type="text"] {
+  max-width: 22rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#api-nachrichten-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0 0;
+}
+
+#api-nachrichten-liste li {
+  padding: 0.5rem 0.75rem;
+  margin: 0.25rem 0;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--accent);
+  font-size: 0.9rem;
+}
+
+#server p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 1rem 0;
+}
+
+/* ----- Footer ----- */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+[data-testid="footer-text"] {
+  background: linear-gradient(90deg, var(--text-muted), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 500;
+}

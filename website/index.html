@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playwright Lern-Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 data-testid="page-title">Playwright Lern-Website</h1>
+    <p>Eine einfache Website zum Üben von GUI-Tests mit Java Playwright</p>
+    <nav>
+      <a href="#formular" data-testid="nav-formular">Formular</a>
+      <a href="#interaktionen" data-testid="nav-interaktionen">Interaktionen</a>
+      <a href="#liste" data-testid="nav-liste">Liste</a>
+      <a href="#server" data-testid="nav-server">Server-API</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="formular">
+      <h2>Formular</h2>
+      <form id="kontakt-formular" data-testid="contact-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" data-testid="input-name" placeholder="Ihr Name" required>
+        <label for="email">E-Mail</label>
+        <input type="email" id="email" name="email" data-testid="input-email" placeholder="ihre@email.de" required>
+        <label for="nachricht">Nachricht</label>
+        <textarea id="nachricht" name="nachricht" data-testid="input-message" rows="3" placeholder="Ihre Nachricht..."></textarea>
+        <button type="submit" data-testid="btn-submit">Absenden</button>
+      </form>
+      <div id="formular-ergebnis" data-testid="form-result" class="result" hidden></div>
+    </section>
+
+    <section id="interaktionen">
+      <h2>Interaktionen</h2>
+      <div class="counter-box">
+        <p>Zähler: <span id="zaehler-wert" data-testid="counter-value">0</span></p>
+        <button type="button" id="btn-erhoehen" data-testid="btn-increment">+1</button>
+        <button type="button" id="btn-vermindern" data-testid="btn-decrement">−1</button>
+      </div>
+      <div class="toggle-box">
+        <button type="button" id="btn-toggle" data-testid="btn-toggle">Inhalt ein-/ausblenden</button>
+        <div id="toggle-inhalt" data-testid="toggle-content" class="hidden">Dieser Text wird ein- und ausgeblendet!</div>
+      </div>
+    </section>
+
+    <section id="liste">
+      <h2>Einkaufsliste</h2>
+      <div class="list-controls">
+        <input type="text" id="neuer-eintrag" data-testid="input-new-item" placeholder="Neuer Eintrag">
+        <button type="button" id="btn-hinzufuegen" data-testid="btn-add-item">Hinzufügen</button>
+      </div>
+      <ul id="einkaufsliste" data-testid="shopping-list"></ul>
+    </section>
+
+    <section id="server">
+      <h2>Server-API</h2>
+      <p>Einfache Dynamik vom lokalen Server (REST-API).</p>
+      <div class="server-box">
+        <button type="button" id="btn-status" data-testid="btn-load-status">Status laden</button>
+        <div id="server-status" data-testid="server-status" class="result" hidden></div>
+      </div>
+      <div class="server-box">
+        <input type="text" id="api-nachricht" data-testid="input-api-message" placeholder="Neue Nachricht für die API">
+        <button type="button" id="btn-nachricht-senden" data-testid="btn-send-api-message">An Server senden</button>
+        <button type="button" id="btn-nachrichten-laden" data-testid="btn-load-messages">Nachrichten laden</button>
+        <ul id="api-nachrichten-liste" data-testid="api-messages-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-testid="footer-text">Viel Erfolg beim Lernen von Playwright!</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
