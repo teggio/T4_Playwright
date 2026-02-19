@@ -1,6 +1,7 @@
 package de.welfenakademie.playwright;
 
 import com.microsoft.playwright.*;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import org.junit.jupiter.api.*;
 
 import java.io.IOException;
@@ -12,8 +13,8 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Beispiel-Tests für die Playwright Lern-Website.
  *
- * Dieses Repo ist ein Übungsrepo: Bis auf EINEN Beispiel-Test (Zähler-Interaktion)
- * sind die Tests absichtlich leer, damit Studenten sie selbst implementieren können.
+ * Dieses Repo ist ein Übungsrepo. Die Implementierungen hier sind die Musterlösung;
+ * für die Übung können die Testmethoden geleert werden.
  *
  * Vor jedem Test: frischer Browser-Kontext + Page, Navigation zur Startseite.
  * Nach jedem Test: Kontext wird geschlossen (Video/Trace ggf. gespeichert).
@@ -85,12 +86,26 @@ class WebsiteTest {
     }
 
     @Test
-    @DisplayName("TODO: Startseite zeigt den Titel")
-    void shouldDisplayPageTitleOnHomePage() {}
+    @DisplayName("Startseite zeigt den Titel")
+    void shouldDisplayPageTitleOnHomePage() {
+        Locator titel = page.getByTestId("page-title");
+        assertTrue(titel.isVisible());
+        assertEquals("Playwright Lern-Website", titel.textContent());
+    }
 
     @Test
-    @DisplayName("TODO: Formular absenden zeigt Bestätigung")
-    void shouldSubmitContactFormAndShowConfirmation() {}
+    @DisplayName("Formular absenden zeigt Bestätigung")
+    void shouldSubmitContactFormAndShowConfirmation() {
+        page.getByTestId("input-name").fill("Max Mustermann");
+        page.getByTestId("input-email").fill("max@example.de");
+        page.getByTestId("input-message").fill("Hallo!");
+        page.getByTestId("btn-submit").click();
+
+        Locator ergebnis = page.getByTestId("form-result");
+        assertTrue(ergebnis.isVisible());
+        assertTrue(ergebnis.textContent().contains("Max Mustermann"));
+        assertTrue(ergebnis.textContent().contains("max@example.de"));
+    }
 
     @Test
     @DisplayName("Beispiel: Zähler erhöht und vermindert sich korrekt")
@@ -107,26 +122,69 @@ class WebsiteTest {
     }
 
     @Test
-    @DisplayName("TODO: Toggle blendet Inhalt ein und aus")
-    void shouldToggleContentVisibility() {}
+    @DisplayName("Toggle blendet Inhalt ein und aus")
+    void shouldToggleContentVisibility() {
+        Locator inhalt = page.getByTestId("toggle-content");
+        assertTrue(inhalt.getAttribute("class").contains("hidden"));
+
+        page.getByTestId("btn-toggle").click();
+        assertFalse(inhalt.getAttribute("class").contains("hidden"));
+        assertTrue(inhalt.textContent().contains("ein- und ausgeblendet"));
+
+        page.getByTestId("btn-toggle").click();
+        assertTrue(inhalt.getAttribute("class").contains("hidden"));
+    }
 
     @Test
-    @DisplayName("TODO: Einkaufsliste erlaubt das Hinzufügen von Einträgen")
-    void shouldAddItemsToShoppingList() {}
+    @DisplayName("Einkaufsliste erlaubt das Hinzufügen von Einträgen")
+    void shouldAddItemsToShoppingList() {
+        page.getByTestId("input-new-item").fill("Milch");
+        page.getByTestId("btn-add-item").click();
+
+        Locator eintraege = page.getByTestId("list-item");
+        assertEquals(1, eintraege.count());
+        assertTrue(eintraege.first().textContent().contains("Milch"));
+
+        page.getByTestId("input-new-item").fill("Brot");
+        page.getByTestId("btn-add-item").click();
+        assertEquals(2, eintraege.count());
+    }
 
     @Test
-    @DisplayName("TODO: Navigation springt zum Formular")
-    void shouldNavigateToFormSectionViaNavLink() {}
+    @DisplayName("Navigation springt zum Formular")
+    void shouldNavigateToFormSectionViaNavLink() {
+        page.getByTestId("nav-formular").click();
+        assertTrue(page.url().contains("#formular") || page.locator("#formular").isVisible());
+        assertTrue(page.getByTestId("contact-form").isVisible());
+    }
 
     @Test
-    @DisplayName("TODO: Footer-Text ist sichtbar")
-    void shouldDisplayFooterText() {}
+    @DisplayName("Footer-Text ist sichtbar")
+    void shouldDisplayFooterText() {
+        Locator footer = page.getByTestId("footer-text");
+        assertTrue(footer.isVisible());
+        assertTrue(footer.textContent().contains("Playwright"));
+    }
 
     @Test
-    @DisplayName("TODO: Server-API Status laden zeigt Server-Nachricht")
-    void shouldLoadServerStatusFromApiSection() {}
+    @DisplayName("Server-API Status laden zeigt Server-Nachricht")
+    void shouldLoadServerStatusFromApiSection() {
+        page.getByTestId("nav-server").click();
+        page.getByTestId("btn-load-status").click();
+        page.getByTestId("server-status").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        Locator status = page.getByTestId("server-status");
+        assertTrue(status.textContent().contains("Server läuft") || status.textContent().contains("ok"));
+    }
 
     @Test
-    @DisplayName("TODO: Server-API Nachricht senden und anschließend in Liste sichtbar")
-    void shouldSendApiMessageAndSeeItInMessageList() {}
+    @DisplayName("Server-API Nachricht senden und anschließend in Liste sichtbar")
+    void shouldSendApiMessageAndSeeItInMessageList() {
+        page.getByTestId("nav-server").click();
+        page.getByTestId("input-api-message").fill("Test von Playwright");
+        page.getByTestId("btn-send-api-message").click();
+        page.getByTestId("btn-load-messages").click();
+        page.getByTestId("api-message-item").first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        Locator ourMessage = page.getByTestId("api-message-item").filter(new Locator.FilterOptions().setHasText("Test von Playwright"));
+        assertTrue(ourMessage.count() >= 1);
+    }
 }

@@ -78,7 +78,14 @@ T4_Playwright/
 ├── src/main/java/de/welfenakademie/playwright/
 │   └── WebsiteServer.java   # HTTP-Server + einfache REST-API
 ├── src/test/java/de/welfenakademie/playwright/
-│   └── WebsiteTest.java     # Übungs-Skelette + 1 Beispieltest (Zähler)
+│   ├── WebsiteTest.java              # Tests direkt mit page (Übung + Musterlösung)
+│   ├── WebsiteWithPageObjectTest.java # dieselben Szenarien über Page Object
+│   └── pages/
+│       ├── PlaywrightLernWebsitePage.java  # Page Object (Header/Nav/Footer + 4 Sections)
+│       ├── FormularSection.java            # Section: Kontaktformular
+│       ├── InteraktionenSection.java       # Section: Zähler + Toggle
+│       ├── EinkaufslisteSection.java       # Section: Einkaufsliste
+│       └── ServerApiSection.java           # Section: Server-API
 ├── pom.xml
 └── README.md
 ```
@@ -119,6 +126,23 @@ void meinTest() {
     assertTrue(page.getByTestId("form-result").isVisible());
 }
 ```
+
+## Page-Object-Pattern (Musterlösung zum Vergleichen)
+
+Zusätzlich zu den „rohen“ Tests in **`WebsiteTest.java`** gibt es dieselben Szenarien über ein **Page-Object-Pattern mit 4 Section-Klassen**:
+
+- **`PlaywrightLernWebsitePage`** – Hauptseite mit Header, Navigation, Footer und Zugriff auf die 4 Sections.
+- **4 Section-Klassen** (eine pro Bereich der Website):
+  - **`FormularSection`** – Kontaktformular (Ausfüllen, Absenden, Ergebnis).
+  - **`InteraktionenSection`** – Zähler und Toggle.
+  - **`EinkaufslisteSection`** – Einträge hinzufügen, Liste auslesen.
+  - **`ServerApiSection`** – Status laden, Nachrichten senden/laden.
+- **`WebsiteWithPageObjectTest`** – nutzt eine **Fluent API**: Aktionen und `expect*`-Methoden geben `this` zurück, die Tests lesen sich wie eine Story, z. B.  
+  `lernPage.formularSection().fillContactForm(...).submitContactForm().expectResultToContain("Max")`  
+  oder  
+  `lernPage.interaktionenSection().expectCounterValue("0").clickIncrement().clickIncrement().expectCounterValue("2")`.
+
+So ist klar zugeordnet, welcher Test welchen Bereich anspricht; Änderungen am UI landen in der passenden Section-Klasse. Beide Testklassen werden mit `mvn test` ausgeführt.
 
 ## Tests mit sichtbarem Browser (Headful)
 
